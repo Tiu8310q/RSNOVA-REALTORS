@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RS NOVA REALTORS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #f5f7fa;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    header {
+      width: 100%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      padding: 15px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      color: white;
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    .logo span {
+      color: #d4af37;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 25px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #d4af37;
+    }
+
+    .hero {
+      height: 100vh;
+      background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+      url('https://images.unsplash.com/photo-1568605114967-8130f3a36994?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      padding: 0 20px;
+    }
+
+    .hero-content h1 {
+      font-size: 64px;
+      margin-bottom: 20px;
+    }
+
+    .hero-content p {
+      max-width: 700px;
+      margin: auto;
+      font-size: 18px;
+      margin-bottom: 35px;
+    }
+
+    .btn {
+      background: #d4af37;
+      color: white;
+      padding: 14px 32px;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #b8911f;
+    }
+
+    section {
+      padding: 90px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-title h2 {
+      font-size: 42px;
+      margin-bottom: 15px;
+      color: #1f2937;
+    }
+
+    .section-title p {
+      color: #666;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .properties {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .property-card {
+      background: white;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+
+    .property-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .property-card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+    }
+
+    .property-content {
+      padding: 22px;
+    }
+
+    .property-content h3 {
+      margin-bottom: 10px;
+      color: #1f2937;
+    }
+
+    .price {
+      color: #d4af37;
+      font-size: 22px;
+      font-weight: 700;
+      margin: 12px 0;
+    }
+
+    .features {
+      display: flex;
+      justify-content: space-between;
+      color: #666;
+      font-size: 14px;
+      margin-top: 15px;
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 50px;
+      align-items: center;
+    }
+
+    .about img {
+      width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    }
+
+    .about-content h2 {
+      font-size: 42px;
+      margin-bottom: 20px;
+      color: #1f2937;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 25px;
+      margin-top: 35px;
+    }
+
+    .stat-box {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+
+    .stat-box h3 {
+      font-size: 34px;
+      color: #d4af37;
+    }
+
+    .agents {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .agent-card {
+      background: white;
+      border-radius: 18px;
+      overflow: hidden;
+      text-align: center;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+    }
+
+    .agent-card img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+    }
+
+    .agent-card h3 {
+      margin-top: 18px;
+      color: #1f2937;
+    }
+
+    .agent-card p {
+      color: #777;
+      margin-bottom: 20px;
+    }
+
+    .contact {
+      background: #1f2937;
+      color: white;
+      border-radius: 25px;
+      padding: 60px;
+      text-align: center;
+    }
+
+    .contact h2 {
+      font-size: 42px;
+      margin-bottom: 20px;
+    }
+
+    .contact-form {
+      margin-top: 35px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+    }
+
+    .contact-form button {
+      background: #d4af37;
+      border: none;
+      color: white;
+      padding: 16px;
+      border-radius: 12px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .contact-form button:hover {
+      background: #b8911f;
+    }
+
+    footer {
+      background: #111827;
+      color: white;
+      text-align: center;
+      padding: 30px;
+      margin-top: 80px;
+    }
+
+    @media(max-width: 768px) {
+      .hero-content h1 {
+        font-size: 42px;
+      }
+
+      nav {
+        display: none;
+      }
+
+      .contact {
+        padding: 35px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">RS NOVA<span>REALTORS</span></div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#properties">Properties</a>
+      <a href="#about">About</a>
+      <a href="#agents">Agents</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>Find Your Dream Property</h1>
+      <p>Luxury homes, modern apartments, and premium villas designed for comfortable living in the best locations.</p>
+      <a href="#properties" class="btn">Explore Properties</a>
+    </div>
+  </section>
+
+  <section id="properties">
+    <div class="section-title">
+      <h2>Featured Properties</h2>
+      <p>Explore premium properties with modern interiors, spacious rooms, and excellent locations.</p>
+    </div>
+
+    <div class="properties">
+      <div class="property-card">
+        <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?q=80&w=1200&auto=format&fit=crop" alt="Villa">
+        <div class="property-content">
+          <h3>Good house</h3>
+          <p>Changanacherry</p>
+          <div class="price">75lakh</div>
+          <div class="features">
+            <span>4 Beds</span>
+            <span>4 Baths</span>
+            <span>2000 sqft(10 cent)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="property-card">
+        <img src="https://images.unsplash.com/photo-1494526585095-c41746248156?q=80&w=1200&auto=format&fit=crop" alt="House">
+        <div class="property-content">
+          <h3>House</h3>
+          <p>Kottayam</p>
+          <div class="price">1 crore </div>
+          <div class="features">
+            <span>4 Beds</span>
+            <span>4 Baths</span>
+            <span>4000 sqft(21 cent)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="about">
+      <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=1200&auto=format&fit=crop" alt="About Us">
+
+      <div class="about-content">
+        <h2>Trusted Real Estate Agency</h2>
+        <p>
+          >RS NOVA REALTORS has helped thousands of families and investors discover premium properties in top locations. Our experienced team provides trusted guidance and personalized service.
+        </p>
+
+        <div class="stats">
+          <div class="stat-box">
+            <h3>3+</h3>
+            <p>Years Experience</p>
+          </div>
+
+          <div class="stat-box">
+            <h3>100+</h3>
+            <p>Properties Sold</p>
+          </div>
+
+          <div class="stat-box">
+            <h3>98%</h3>
+            <p>Happy Clients</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+     <section id="agents">
+    <div class="section-title">
+      <h2>Meet Our Agents</h2>
+      <p>Professional real estate experts ready to help you buy or sell your property.</p>
+    </div>
+
+    <div class="agents">
+      <div class="agent-card">
+        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=1200&auto=format&fit=crop" alt="Agent">
+        <h3>Arjun prakash</h3>
+        <p>Senior Property Consultant</p>
+      </div>
+
+      
+
+      <div class="agent-card">
+        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=1200&auto=format&fit=crop" alt="Agent">
+        <h3>Renjith</h3>
+        <p>Investment Advisor</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact">
+      <h2>Get In Touch</h2>
+      <p>Interested in a property? Send us a message and our team will contact you shortly.</p>
+
+      
+        <form class="contact-form"
+       action= "https://formspree.io/f/xgoqzqqe" 
+        method="POST"
+>
+      <input type="text" name="name" placeholder="Your Name" required>
+
+      <input type="email" name="email" placeholder="Your Email" required>
+
+    <textarea 
+    name="message" 
+    rows="6" 
+    placeholder="Your Message"
+    required
+  ></textarea>
+
+  <button type="submit">Send Message</button>
+</form>
+      
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 RSNOVA REALTORS Real Estate. All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>
